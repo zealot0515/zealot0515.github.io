@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TapFlow — Android 免 Root 智慧觸控錄製與圖像自動化工具</title>
+  <meta name="description" content="TapFlow 是專為 Android 手機與平板設計的免 Root 自動化觸控工具，支援懸浮錄製、文字輸入、標籤跳轉、相簿框選掃圖與 IF/ELSIF 條件分支。" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #141923;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e8eef7;
+      --muted: #93a3ba;
+      --cyan: #24dcfa;
+      --blue: #0a84ff;
+      --gold: #ffb340;
+      --green: #30d158;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(36, 220, 250, 0.12), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(10, 132, 255, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 40px 20px 64px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: linear-gradient(145deg, rgba(20, 28, 43, 0.96), rgba(14, 19, 30, 0.96));
+      border: 1px solid rgba(36, 220, 250, 0.25);
+      border-radius: 22px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(36, 220, 250, 0.14);
+      border: 1px solid rgba(36, 220, 250, 0.35);
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 0 24px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.92; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <span class="badge">Android 手機與平板適用 · 免 Root</span>
+      <h1>TapFlow</h1>
+      <p class="subtitle">
+        專為效率操作設計的懸浮觸控錄製與智慧掃圖自動化工具。支援精準點擊／長按／滑動、文字輸入、標籤快速跳轉與相簿特徵圖條件判斷。
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="./TapFlow/privacy-policy.html">隱私權政策（Privacy Policy）</a>
+        <a class="btn btn-ghost" href="mailto:zealot0515@gmail.com">聯絡開發者（Support）</a>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="核心特色">
+      <div class="card">
+        <h3>⚡ 零卡頓懸浮錄製</h3>
+        <p>一鍵縮小為浮動球，支援即時穿透錄製點擊、長按、滑動與文字輸入，播放時自動防休眠。</p>
+      </div>
+      <div class="card">
+        <h3>🔍 2.6× 放大鏡智慧掃圖</h3>
+        <p>支援即時截圖與相簿截圖框選，提供 50%–100% 模糊比對、同區／全螢幕掃描與多分支 IF/ELSIF 條件判斷。</p>
+      </div>
+      <div class="card">
+        <h3>📱 手機與平板雙介面</h3>
+        <p>完整支援手機與大螢幕平板橫直向排版，附帶專屬全螢幕腳本編輯器與標籤快速跳轉。</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 TapFlow Developer · <a href="mailto:zealot0515@gmail.com">zealot0515@gmail.com</a></div>
+      <div>
+        <a href="./TapFlow/privacy-policy.html">隱私權政策</a>
+        &nbsp;·&nbsp;
+        <a href="./app-ads.txt">app-ads.txt</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
